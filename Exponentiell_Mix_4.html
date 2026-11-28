@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exponentielles Wachstum, Stunde 4 – Mathematik Klasse 10, Prüfungsvorbereitung</title>
+<style>
+  :root{
+    --paper:#fdfdfb; --grid:#e3ebf5; --ink:#1d2433; --blue:#1f4fa3; --blue-soft:#e8eefa;
+    --red:#c22f3a; --red-soft:#fbe9ea; --green:#2c7a4b; --green-soft:#e5f3ea; --muted:#5d6678; --line:#c9d3e2;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink); font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background-color:var(--paper);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:22px 22px;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:28px 18px 80px}
+  header h1{font-family:Georgia,"Times New Roman",serif;font-size:2rem;line-height:1.2;margin:0 0 6px;color:var(--blue)}
+  header p{margin:0 0 6px;color:var(--muted)}
+  .bar{position:sticky;top:0;z-index:5;background:rgba(253,253,251,.96);border-bottom:2px solid var(--blue);
+       margin:18px -18px 22px;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .meter{flex:1;min-width:160px;height:12px;background:var(--blue-soft);border-radius:6px;overflow:hidden}
+  .meter span{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
+  .score{font-weight:600;white-space:nowrap}
+  .task{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:6px;
+        padding:16px 18px 14px;margin:0 0 18px}
+  .task.done{border-left-color:var(--green)}
+  .head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+  .num{font-family:Georgia,serif;font-size:1.35rem;font-weight:700;color:var(--blue)}
+  .src{font-size:.82rem;color:var(--muted);text-align:right}
+  .q{margin:2px 0 10px}
+  .field{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+  input[type=text]{font:inherit;font-size:1.05rem;padding:7px 10px;width:150px;border:none;border-bottom:2px solid var(--blue);
+        background:var(--blue-soft);border-radius:4px 4px 0 0;color:var(--blue)}
+  input.wide{width:min(100%,320px)}
+  input[type=text]:focus{outline:3px solid #9fb8e6;outline-offset:1px}
+  input.ok{border-bottom-color:var(--green);background:var(--green-soft);color:var(--green)}
+  input.no{border-bottom-color:var(--red);background:var(--red-soft);color:var(--red)}
+  .unit{color:var(--muted)}
+  .mc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+  .mc button{font:inherit;padding:7px 14px;border:2px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;color:var(--ink)}
+  .mc button[aria-pressed=true]{border-color:var(--blue);background:var(--blue-soft);color:var(--blue);font-weight:600}
+  .mc button.ok{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+  .mc button.no{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .btn{font:inherit;font-size:.95rem;padding:7px 14px;border-radius:6px;cursor:pointer;border:2px solid var(--blue);background:var(--blue);color:#fff}
+  .btn.ghost{background:#fff;color:var(--blue)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn:focus-visible,.mc button:focus-visible{outline:3px solid #9fb8e6;outline-offset:2px}
+  .fb{margin-top:8px;font-weight:600;min-height:1.2em}
+  .fb.ok{color:var(--green)} .fb.no{color:var(--red)}
+  .box{margin-top:10px;padding:12px 14px;border-radius:6px;font-size:.97rem}
+  .tip{background:#fff8e1;border:1px dashed #d9b44a}
+  .sol{background:var(--green-soft);border:1px solid #b9dcc6}
+  .sol h4{margin:0 0 6px;font-size:1rem;color:var(--green)}
+  .sol .alt{margin-top:8px;padding-top:8px;border-top:1px dashed #9ccab0}
+  .calc{font-family:Georgia,serif;font-size:1.02rem}
+  table.wt{border-collapse:collapse;margin:6px 0}
+  table.wt td,table.wt th{border:1px solid var(--line);padding:4px 12px;text-align:center}
+  svg{max-width:100%;height:auto}
+  .end{background:#fff;border:2px solid var(--blue);border-radius:8px;padding:18px;margin-top:26px}
+  .end h2{font-family:Georgia,serif;margin:0 0 8px;color:var(--blue)}
+  footer{margin-top:30px;font-size:.82rem;color:var(--muted)}
+  @media (max-width:520px){ body{font-size:16px} header h1{font-size:1.6rem} .head{flex-direction:column;gap:0} .src{text-align:left} }
+  @media (prefers-reduced-motion:reduce){ .meter span{transition:none} }
+  @media print{ .bar,.actions,.fb{display:none} body{background:none} .task{break-inside:avoid} }
+
+  #calcBtn{position:fixed;right:16px;bottom:16px;z-index:20;font:inherit;font-weight:600;padding:12px 16px;border-radius:30px;border:none;background:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer}
+  #calc{position:fixed;right:12px;bottom:76px;z-index:21;width:min(300px,calc(100vw - 24px));background:#fff;border:2px solid var(--blue);border-radius:12px;padding:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none}
+  #calc.open{display:block}
+  #cDisp{width:100%;font:1.15rem/1.3 monospace;text-align:right;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--blue-soft);min-height:2.4em;word-break:break-all}
+  #cRes{text-align:right;font-weight:700;color:var(--blue);min-height:1.4em;margin:4px 2px}
+  #calc .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  #calc .keys button{font:inherit;font-size:1rem;padding:9px 0;border:1px solid var(--line);border-radius:6px;background:#f6f8fc;cursor:pointer}
+  #calc .keys button.op{background:var(--blue-soft);color:var(--blue);font-weight:600}
+  #calc .keys button.eq{background:var(--blue);color:#fff}
+  #calc .row2{display:flex;gap:6px;margin-top:6px}
+  #calc .row2 button{flex:1;font:inherit;font-size:.9rem;padding:7px;border-radius:6px;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Exponentielles Wachstum, Stunde 4</h1>
+    <p>Mathematik Klasse 10, Prüfungsvorbereitung. 5 Basisaufgaben und eine Prüfungsaufgabe mit Selbstkontrolle.</p>
+    <p>So gehst du vor: Löse jede Aufgabe zuerst selbst im Heft. Trage dann dein Ergebnis ein und klicke auf „Prüfen“. Danach kannst du dir den Lösungsvorschlag ansehen und mit deinem Weg vergleichen. Einheiten musst du nicht mit eintippen, Komma oder Punkt ist egal.</p>
+  </header>
+
+  <div class="bar" role="status" aria-live="polite">
+    <div class="meter" aria-hidden="true"><span id="meter"></span></div>
+    <div class="score" id="score">0 Punkte</div>
+    <button class="btn ghost" id="reset" type="button">Neu starten</button>
+  </div>
+
+  <main id="tasks"></main>
+
+  <section class="end" id="end">
+    <h2>Deine Auswertung</h2>
+    <p id="endText">Bearbeite die Aufgaben und klicke dann hier auf „Auswerten“.</p>
+    <button class="btn" id="evalBtn" type="button">Auswerten</button>
+  </section>
+
+  <footer>Prüfungsaufgaben aus den schriftlichen Prüfungen am Ende der Jahrgangsstufe 10 (Brandenburg), MBJS. Für den Unterricht aufbereitet. Die Seite speichert keine Eingaben und sendet keine Daten.</footer>
+</div>
+
+<script>
+/* Aufgabentypen:
+   "num"  Zahlenfeld, accept = Liste akzeptierter Zahlen (z. B. Rundungsvarianten, andere Einheiten)
+   "mc"   Auswahl, options = Liste, correct = Index der richtigen Option
+   "text" Kurzantwort, accept = Liste akzeptierter Wörter/Begriffe (Groß-/Kleinschreibung egal)
+   Optional pro Aufgabe: fig (SVG/HTML), points (Gesamtpunkte, nur bei komplett richtig), alt (Auch-richtig-Hinweis) */
+const T = [
+ {
+  "src": "Basisaufgabe 1",
+  "q": "Welche Gleichung beschreibt eine exponentielle Abnahme?",
+  "parts": [
+   {
+    "type": "mc",
+    "options": [
+     "y = 80 · 1,05<sup>x</sup>",
+     "y = 80 − 0,95x",
+     "y = 80 · 0,95<sup>x</sup>",
+     "y = 0,95x²"
+    ],
+    "correct": 2
+   }
+  ],
+  "tip": "Exponentiell heißt: x steht im Exponenten. Abnahme heißt: Faktor kleiner als 1.",
+  "sol": "<p><b>y = 80 · 0,95<sup>x</sup></b>, denn x steht im Exponenten und der Faktor 0,95 ist kleiner als 1 (Abnahme um 5 %). y = 80 · 1,05<sup>x</sup> ist exponentielles Wachstum, y = 80 − 0,95x ist linear.</p>"
+ },
+ {
+  "src": "Basisaufgabe 2",
+  "q": "Zwei Sparpläne starten mit 1 000 €.<br>Plan A: Jedes Jahr kommen 50 € dazu.<br>Plan B: Jedes Jahr kommen 5 % dazu.<br>Welcher Plan beschreibt exponentielles Wachstum?",
+  "parts": [
+   {
+    "type": "mc",
+    "options": [
+     "Plan A",
+     "Plan B",
+     "beide"
+    ],
+    "correct": 1
+   }
+  ],
+  "tip": "Wird ein fester Betrag addiert oder mit einem festen Faktor multipliziert?",
+  "sol": "<p><b>Plan B</b>: Jedes Jahr wird mit 1,05 multipliziert. Plan A ist linear, weil immer derselbe Betrag (50 €) addiert wird. Im ersten Jahr bringen beide 50 €, danach wächst Plan B schneller.</p>"
+ },
+ {
+  "src": "Basisaufgabe 3",
+  "q": "Ein Kapital wächst nach der Gleichung y = 1 000 · 1,1<sup>x</sup> (x in Jahren).<br>Nach wie vielen Jahren ist es erstmals mehr als 2 000 €?",
+  "parts": [
+   {
+    "type": "num",
+    "label": "nach",
+    "unit": "Jahren",
+    "accept": [
+     8
+    ]
+   }
+  ],
+  "tip": "Probiere x = 7 und x = 8 mit dem Taschenrechner aus.",
+  "sol": "<p class=\"calc\">x = 7: 1 000 · 1,1⁷ ≈ 1 948,72 € (noch unter 2 000 €)<br>x = 8: 1 000 · 1,1⁸ ≈ 2 143,59 €</p><p>Erstmals nach <b>8 Jahren</b>.</p>"
+ },
+ {
+  "src": "Basisaufgabe 4",
+  "q": "1 500 € werden 10 Jahre lang mit 2,5 % pro Jahr verzinst. Die Zinsen bleiben auf dem Konto.<br>Berechne das Kapital nach 10 Jahren.",
+  "parts": [
+   {
+    "type": "num",
+    "label": "",
+    "unit": "€",
+    "accept": [
+     1920.13,
+     1920.1
+    ],
+    "tol": 0.01
+   }
+  ],
+  "tip": "Wachstumsfaktor 1,025, Exponent 10.",
+  "sol": "<p class=\"calc\">1 500 € · 1,025¹⁰<br>≈ 1 500 € · 1,28008<br>≈ <b>1 920,13 €</b></p>",
+  "alt": "Auch richtig: 1 920,1 €"
+ },
+ {
+  "src": "Basisaufgabe 5",
+  "q": "Nach einem Jahr mit 3 % Zinsen sind 515 € auf dem Konto.<br>Wie hoch war das Startkapital?",
+  "parts": [
+   {
+    "type": "num",
+    "label": "",
+    "unit": "€",
+    "accept": [
+     500
+    ]
+   }
+  ],
+  "tip": "Rückwärts rechnen: Statt mal 1,03 musst du durch 1,03 teilen.",
+  "sol": "<p class=\"calc\">515 € : 1,03 = <b>500 €</b><br>Probe: 500 € · 1,03 = 515 € ✓</p>"
+ },
+ {
+  "src": "Prüfung 2025/26 FOR, Aufgabe 7a",
+  "q": "Can zieht Anfang 2026 in eine neue Wohnung. Er erhält einen Mietvertrag, bei dem sich die Miete jedes Jahr um 1,9 % erhöht. Im ersten Jahr zahlt Can 650 € monatlich.<br>a) Vervollständigen Sie die Tabelle.<br><table style='border-collapse:collapse;margin:6px 0' border='1' cellpadding='4'><tr><td>Jahr</td><td>2026</td><td>2027</td><td>2028</td><td>2029</td></tr><tr><td>Miete in €</td><td><b>?</b></td><td>662,35</td><td>674,93</td><td><b>?</b></td></tr></table>",
+  "parts": [
+   {
+    "type": "num",
+    "label": "Miete 2026:",
+    "unit": "€",
+    "accept": [
+     650
+    ]
+   },
+   {
+    "type": "num",
+    "label": "Miete 2029:",
+    "unit": "€",
+    "accept": [
+     687.76,
+     687.75,
+     687.8
+    ],
+    "tol": 0.01
+   }
+  ],
+  "tip": "2026 steht schon im Text. Für 2029: Miete von 2028 mal 1,019.",
+  "sol": "<p class=\"calc\">2026: <b>650,00 €</b> (steht im Text)<br>2029: 674,93 € · 1,019 ≈ <b>687,75 €</b><br>oder: 650 € · 1,019³ ≈ <b>687,76 €</b></p>",
+  "alt": "Auch richtig: 687,75 € (mit dem gerundeten Wert von 2028 gerechnet) oder 687,8 €"
+ },
+ {
+  "src": "Prüfung 2025/26 FOR, Aufgabe 7b",
+  "q": "b) Entscheiden Sie, welcher Graph zur Entwicklung der Miete passt. Begründen Sie für die beiden anderen Graphen, warum sie nicht zum Sachverhalt passen.",
+  "fig": "<div style=\"display:flex;gap:14px;flex-wrap:wrap\"><div style=\"text-align:center\"><b>A</b><br><svg viewBox=\"0 0 110 90\" width=\"110\" role=\"img\" aria-label=\"Graph A\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"15\" y1=\"75\" x2=\"105\" y2=\"75\" stroke=\"#000\"/><line x1=\"15\" y1=\"75\" x2=\"15\" y2=\"5\" stroke=\"#000\"/><text x=\"17\" y=\"12\" font-size=\"8\">Miete in €</text><text x=\"104\" y=\"86\" font-size=\"8\" text-anchor=\"end\">Zeit in Jahren</text><polyline points=\"15.0,75.0 17.1,74.6 19.2,74.1 21.4,73.7 23.5,73.2 25.6,72.6 27.8,72.1 29.9,71.5 32.0,70.9 34.1,70.2 36.2,69.5 38.4,68.8 40.5,68.0 42.6,67.2 44.8,66.3 46.9,65.4 49.0,64.5 51.1,63.4 53.2,62.4 55.4,61.2 57.5,60.0 59.6,58.7 61.8,57.4 63.9,56.0 66.0,54.5 68.1,52.9 70.2,51.2 72.4,49.5 74.5,47.6 76.6,45.6 78.8,43.5 80.9,41.3 83.0,39.0 85.1,36.6 87.2,34.0 89.4,31.2 91.5,28.3 93.6,25.3 95.8,22.0 97.9,18.6 100.0,15.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"60\" y=\"89\" font-size=\"0\"></text></svg></div><div style=\"text-align:center\"><b>B</b><br><svg viewBox=\"0 0 110 90\" width=\"110\" role=\"img\" aria-label=\"Graph B\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"15\" y1=\"75\" x2=\"105\" y2=\"75\" stroke=\"#000\"/><line x1=\"15\" y1=\"75\" x2=\"15\" y2=\"5\" stroke=\"#000\"/><text x=\"17\" y=\"12\" font-size=\"8\">Miete in €</text><text x=\"104\" y=\"86\" font-size=\"8\" text-anchor=\"end\">Zeit in Jahren</text><polyline points=\"15.0,60.0 17.1,59.6 19.2,59.2 21.4,58.7 23.5,58.3 25.6,57.8 27.8,57.3 29.9,56.7 32.0,56.2 34.1,55.6 36.2,54.9 38.4,54.3 40.5,53.6 42.6,52.8 44.8,52.1 46.9,51.3 49.0,50.4 51.1,49.5 53.2,48.6 55.4,47.6 57.5,46.6 59.6,45.5 61.8,44.3 63.9,43.1 66.0,41.8 68.1,40.5 70.2,39.1 72.4,37.6 74.5,36.1 76.6,34.5 78.8,32.8 80.9,31.0 83.0,29.1 85.1,27.1 87.2,25.0 89.4,22.8 91.5,20.5 93.6,18.1 95.8,15.5 97.9,12.8 100.0,10.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"60\" y=\"89\" font-size=\"0\"></text></svg></div><div style=\"text-align:center\"><b>C</b><br><svg viewBox=\"0 0 110 90\" width=\"110\" role=\"img\" aria-label=\"Graph C\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"15\" y1=\"75\" x2=\"105\" y2=\"75\" stroke=\"#000\"/><line x1=\"15\" y1=\"75\" x2=\"15\" y2=\"5\" stroke=\"#000\"/><text x=\"17\" y=\"12\" font-size=\"8\">Miete in €</text><text x=\"104\" y=\"86\" font-size=\"8\" text-anchor=\"end\">Zeit in Jahren</text><polyline points=\"15.0,55.0 100.0,15.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"60\" y=\"89\" font-size=\"0\"></text></svg></div></div>",
+  "parts": [
+   {
+    "type": "mc",
+    "options": [
+     "Graph A",
+     "Graph B",
+     "Graph C"
+    ],
+    "correct": 1
+   }
+  ],
+  "tip": "Wo startet die Miete? Und wächst sie linear oder exponentiell?",
+  "sol": "<p><b>Graph B</b> passt: Er beginnt bei einem Wert über 0 (650 €) und steigt immer steiler, wie beim exponentiellen Wachstum.</p><p>Graph A passt nicht, weil er bei 0 € beginnt. Die Miete startet aber bei 650 €.</p><p>Graph C passt nicht, weil er eine Gerade ist (lineares Wachstum). Die Miete steigt aber jedes Jahr um denselben Prozentsatz, also exponentiell.</p>"
+ },
+ {
+  "src": "Prüfung 2025/26 FOR, Aufgabe 7c",
+  "q": "*c) Stellen Sie eine Funktionsgleichung auf, mit der die monatliche Miete für eine beliebige Anzahl von Jahren berechnet werden kann.",
+  "parts": [
+   {
+    "type": "mc",
+    "options": [
+     "y = 650 + 1,9x",
+     "y = 650 · 1,9<sup>x</sup>",
+     "y = 650 · 1,019<sup>x</sup>",
+     "y = 1,019 · 650<sup>x</sup>"
+    ],
+    "correct": 2
+   }
+  ],
+  "tip": "1,9 % mehr bedeutet Faktor 1,019, nicht 1,9.",
+  "sol": "<p class=\"calc\"><b>y = 650 · 1,019<sup>x</sup></b></p><p>(x: Anzahl der Jahre ab 2026, y: monatliche Miete in €)</p>"
+ },
+ {
+  "src": "Prüfung 2025/26 FOR, Aufgabe 7c",
+  "q": "Ermitteln Sie die monatliche Miete im Jahr 2040.",
+  "parts": [
+   {
+    "type": "num",
+    "label": "Miete 2040:",
+    "unit": "€",
+    "accept": [
+     845.96,
+     846,
+     845.9
+    ],
+    "tol": 0.02
+   }
+  ],
+  "tip": "Wie viele Jahre liegen zwischen 2026 und 2040? Das ist dein x.",
+  "sol": "<p class=\"calc\">x = 2040 − 2026 = 14<br>y = 650 · 1,019¹⁴<br>y ≈ 650 · 1,30148<br>y ≈ <b>845,96 €</b></p>",
+  "alt": "Auch richtig: rund 846 €"
+ }
+];
+
+const LOB = ["Hervorragend, das sitzt!", "Gut gemacht, nur noch wenige Lücken.", "Ein solider Anfang. Wiederhole die Aufgaben, die noch nicht geklappt haben.", "Hier lohnt sich noch Übung. Nutze die Tipps und Lösungsvorschläge."];
+
+const TOTAL = T.reduce((s,t)=>s+(t.points||t.parts.length),0);
+const state = T.map(t=>({checked:false, ok:t.parts.map(()=>false), mc:t.parts.map(()=>null)}));
+
+function parseNum(raw){
+  if(!raw) return NaN;
+  let s = raw.toLowerCase().replace(/\s+/g,"").replace(/[−–]/g,"-")
+    .replace(/^[a-zα-ω]+[0-9]*=/,"")
+    .replace(/[^\d.,\/-].*$/,"")
+    .replace(",",".");
+  if(/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(s)){ const [a,b]=s.split("/").map(Number); return a/b; }
+  return /^-?\d*\.?\d+$/.test(s) ? Number(s) : NaN;
+}
+function normText(raw){
+  return (raw||"").toLowerCase().trim().replace(/\s+/g," ").replace(/[.!?;:,"„“']/g,"");
+}
+
+function render(){
+  const box = document.getElementById("tasks");
+  box.innerHTML = "";
+  T.forEach((t,i)=>{
+    const el = document.createElement("article");
+    el.className = "task"; el.id = "t"+i;
+    let html = `<div class="head"><span class="num">Aufgabe ${i+1}</span><span class="src">${t.src||""}</span></div>
+      <div class="q">${t.q}</div>${t.fig?`<div>${t.fig}</div>`:""}`;
+    t.parts.forEach((p,j)=>{
+      if(p.type==="num" || p.type==="text"){
+        html += `<div class="field"><label for="in${i}_${j}">${p.label||"Antwort:"}</label>
+          <input type="text" ${p.type==="num"?'inputmode="text"':'class="wide"'} autocomplete="off" autocapitalize="off" spellcheck="false" id="in${i}_${j}">
+          ${p.unit?`<span class="unit">${p.unit}</span>`:""}</div>`;
+      } else {
+        html += `<div class="mc" role="group" aria-label="Antwortmöglichkeiten">${p.options.map((o,k)=>
+          `<button type="button" aria-pressed="false" data-i="${i}" data-j="${j}" data-k="${k}">${o}</button>`).join("")}</div>`;
+      }
+    });
+    html += `<div class="actions">
+        <button class="btn" type="button" data-act="check" data-i="${i}">Prüfen</button>
+        ${t.tip?`<button class="btn ghost" type="button" data-act="tip" data-i="${i}">Tipp</button>`:""}
+        <button class="btn ghost" type="button" data-act="sol" data-i="${i}" disabled title="Erst nach dem Prüfen verfügbar">Lösungsvorschlag</button>
+      </div>
+      <div class="fb" id="fb${i}" aria-live="polite"></div>
+      ${t.tip?`<div class="box tip" id="tip${i}" hidden>💡 ${t.tip}</div>`:""}
+      <div class="box sol" id="sol${i}" hidden><h4>Lösungsvorschlag</h4>${t.sol}${t.alt?`<div class="alt">${t.alt}</div>`:""}</div>`;
+    el.innerHTML = html;
+    box.appendChild(el);
+  });
+}
+
+function check(i){
+  const t=T[i], st=state[i];
+  let allOk=true, anyEmpty=false;
+  t.parts.forEach((p,j)=>{
+    let ok=false;
+    if(p.type==="num" || p.type==="text"){
+      const inp=document.getElementById(`in${i}_${j}`);
+      if(inp.value.trim()==="") anyEmpty=true;
+      if(p.type==="num"){
+        const v=parseNum(inp.value), tol=p.tol||1e-6;
+        ok = !isNaN(v) && p.accept.some(a=>Math.abs(a-v)<=tol);
+      } else {
+        const v=normText(inp.value);
+        ok = v!=="" && p.accept.some(a=>normText(a)===v);
+      }
+      inp.classList.remove("ok","no"); if(inp.value.trim()!=="") inp.classList.add(ok?"ok":"no");
+    } else {
+      const sel=st.mc[j];
+      if(sel===null) anyEmpty=true;
+      ok = sel===p.correct;
+      document.querySelectorAll(`#t${i} .mc button[data-j="${j}"]`).forEach(b=>{
+        b.classList.remove("ok","no");
+        if(+b.dataset.k===sel) b.classList.add(ok?"ok":"no");
+      });
+    }
+    st.ok[j]=ok; if(!ok) allOk=false;
+  });
+  const fb=document.getElementById("fb"+i);
+  if(anyEmpty && !allOk){ fb.className="fb no"; fb.textContent="Trage zuerst eine Antwort ein oder wähle eine aus."; return; }
+  st.checked=true;
+  fb.className="fb "+(allOk?"ok":"no");
+  if(allOk) fb.textContent="✓ Richtig! Vergleiche trotzdem deinen Weg mit dem Lösungsvorschlag.";
+  else if(st.ok.some(Boolean)) fb.textContent="Teilweise richtig. Prüfe die rot markierte Antwort noch einmal.";
+  else fb.textContent="✗ Noch nicht richtig. Schau dir den Tipp an und versuche es noch einmal.";
+  const sb=document.querySelector(`#t${i} [data-act=sol]`); sb.disabled=false; sb.removeAttribute("title");
+  document.getElementById("t"+i).classList.toggle("done",allOk);
+  updateScore();
+}
+
+function points(i){
+  const t=T[i], ok=state[i].ok;
+  if(t.points) return ok.every(Boolean)?t.points:0;
+  return ok.filter(Boolean).length;
+}
+function updateScore(){
+  const s=T.reduce((a,_,i)=>a+points(i),0);
+  document.getElementById("score").textContent=`${s} von ${TOTAL} Punkten`;
+  document.getElementById("meter").style.width=(s/TOTAL*100)+"%";
+  return s;
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.closest(".mc")){
+    const i=+b.dataset.i, j=+b.dataset.j, k=+b.dataset.k;
+    state[i].mc[j]=k;
+    b.parentElement.querySelectorAll("button").forEach(x=>{x.setAttribute("aria-pressed",x===b?"true":"false"); x.classList.remove("ok","no");});
+    return;
+  }
+  const i=+b.dataset.i;
+  if(b.dataset.act==="check") check(i);
+  if(b.dataset.act==="tip"){ const t=document.getElementById("tip"+i); t.hidden=!t.hidden; }
+  if(b.dataset.act==="sol"){ const s=document.getElementById("sol"+i); s.hidden=!s.hidden; b.textContent=s.hidden?"Lösungsvorschlag":"Lösung ausblenden"; }
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter" && e.target.matches("input[type=text]")){ check(+e.target.id.slice(2).split("_")[0]); }
+});
+
+document.getElementById("evalBtn").addEventListener("click",()=>{
+  const s=updateScore();
+  const open=[], wrong=[];
+  T.forEach((t,i)=>{ if(!state[i].checked) open.push(i+1); else if(points(i)<(t.points||t.parts.length)) wrong.push(i+1); });
+  const pct=Math.round(s/TOTAL*100);
+  let msg=`Du hast <b>${s} von ${TOTAL} Punkten</b> erreicht (${pct} %). `;
+  msg += pct>=90?LOB[0]:pct>=70?LOB[1]:pct>=50?LOB[2]:LOB[3];
+  if(wrong.length) msg+=`<br>Noch einmal ansehen: Aufgabe ${wrong.join(", ")}.`;
+  if(open.length) msg+=`<br>Noch nicht bearbeitet: Aufgabe ${open.join(", ")}.`;
+  document.getElementById("endText").innerHTML=msg;
+});
+
+document.getElementById("reset").addEventListener("click",()=>{
+  if(!confirm("Alle Eingaben löschen und neu beginnen?")) return;
+  state.forEach(s=>{s.checked=false; s.ok=s.ok.map(()=>false); s.mc=s.mc.map(()=>null);});
+  render(); updateScore();
+  document.getElementById("endText").textContent="Bearbeite die Aufgaben und klicke dann hier auf „Auswerten“.";
+  window.scrollTo(0,0);
+});
+
+render(); updateScore();
+</script>
+
+<button id="calcBtn" type="button" aria-expanded="false" aria-controls="calc">Taschenrechner</button>
+<div id="calc" role="dialog" aria-label="Taschenrechner">
+  <div id="cDisp" aria-live="polite"></div>
+  <div id="cRes"></div>
+  <div class="keys">
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="÷">÷</button><button class="op" data-k="C">C</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="×">×</button><button class="op" data-k="DEL">⌫</button>
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="−">−</button><button class="op" data-k="^">x<sup>y</sup></button>
+    <button data-k="0">0</button><button data-k=",">,</button><button data-k="(">(</button><button data-k=")">)</button><button class="op" data-k="+">+</button>
+    <button class="op" data-k="√(">√</button><button class="op" data-k="^2">x²</button><button class="op" data-k="%">%</button><button class="op" data-k="ANS">Ans</button><button class="eq" data-k="=">=</button>
+  </div>
+  <div class="row2"><button type="button" id="cTake">Ergebnis ins Feld</button><button type="button" id="cClose">Schließen</button></div>
+</div>
+<script>
+(function(){
+  let expr="", ans=null, lastInput=null;
+  const disp=document.getElementById("cDisp"), res=document.getElementById("cRes"), box=document.getElementById("calc"), btn=document.getElementById("calcBtn");
+  document.addEventListener("focusin",e=>{ if(e.target.matches && e.target.matches("input[type=text]")) lastInput=e.target; });
+  const fmt=v=>{ if(!isFinite(v)) return "Fehler"; let r=Math.round(v*1e8)/1e8; return String(r).replace(".",","); };
+  function evaluate(){
+    let s=expr.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/,/g,".").replace(/√\(/g,"Math.sqrt(").replace(/%/g,"/100").replace(/\^/g,"**");
+    s=s.replace(/Ans/g, ans===null?"0":"("+ans+")");
+    if(!/^[0-9+\-*\/().\sMathsqr]*$/.test(s)) return null;
+    try{ const v=Function('"use strict";return ('+s+')')(); return (typeof v==="number")?v:null; }catch(e){ return null; }
+  }
+  function show(){ disp.textContent=expr; const v=evaluate(); res.textContent=(expr && v!==null)?"= "+fmt(v):""; }
+  box.querySelector(".keys").addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return; const k=b.dataset.k;
+    if(k==="C") expr=""; else if(k==="DEL") expr=expr.replace(/(Ans|√\(|.)$/,"");
+    else if(k==="=") { const v=evaluate(); if(v!==null && isFinite(v)){ ans=v; expr=fmt(v); } else { res.textContent="Fehler"; return; } }
+    else if(k==="ANS") expr+="Ans"; else expr+=k;
+    show();
+  });
+  btn.addEventListener("click",()=>{ const o=box.classList.toggle("open"); btn.setAttribute("aria-expanded",o); });
+  document.getElementById("cClose").addEventListener("click",()=>{ box.classList.remove("open"); btn.setAttribute("aria-expanded",false); });
+  document.getElementById("cTake").addEventListener("click",()=>{
+    const v=evaluate(); if(v===null||!lastInput) return; lastInput.value=fmt(v); lastInput.focus();
+  });
+})();
+</script>
+</body>
+</html>
