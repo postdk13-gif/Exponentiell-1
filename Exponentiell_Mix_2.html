@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exponentielles Wachstum, Stunde 2 – Mathematik Klasse 10, Prüfungsvorbereitung</title>
+<title>Exponentielles Wachstum 2 – Mathematik Klasse 10, Prüfungsvorbereitung</title>
 <style>
   :root{
     --paper:#fdfdfb; --grid:#e3ebf5; --ink:#1d2433; --blue:#1f4fa3; --blue-soft:#e8eefa;
@@ -84,7 +84,7 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Exponentielles Wachstum, Stunde 2</h1>
+    <h1>Exponentielles Wachstum 2</h1>
     <p>Mathematik Klasse 10, Prüfungsvorbereitung. 5 Basisaufgaben und eine Prüfungsaufgabe mit Selbstkontrolle.</p>
     <p>So gehst du vor: Löse jede Aufgabe zuerst selbst im Heft. Trage dann dein Ergebnis ein und klicke auf „Prüfen“. Danach kannst du dir den Lösungsvorschlag ansehen und mit deinem Weg vergleichen. Einheiten musst du nicht mit eintippen, Komma oder Punkt ist egal.</p>
   </header>
@@ -126,7 +126,8 @@ const T = [
    }
   ],
   "tip": "100 % minus die Abnahme.",
-  "sol": "<p class=\"calc\">100 % − 11 % = 89 %<br>89 % = <b>0,89</b></p>"
+  "sol": "<p class=\"calc\">100 % − 11 % = 89 %<br>89 % = <b>0,89</b></p>",
+  "points": 1
  },
  {
   "src": "Basisaufgabe 2",
@@ -141,7 +142,8 @@ const T = [
    }
   ],
   "tip": "Achtung: zweimal 10 % ist nicht dasselbe wie einmal 20 %. Multipliziere zweimal mit dem Abnahmefaktor.",
-  "sol": "<p class=\"calc\">500 · 0,9 = 450<br>450 · 0,9 = <b>405</b><br>oder kurz: 500 · 0,9² = 405</p>"
+  "sol": "<p class=\"calc\">500 · 0,9 = 450<br>450 · 0,9 = <b>405</b><br>oder kurz: 500 · 0,9² = 405</p>",
+  "points": 1
  },
  {
   "src": "Basisaufgabe 3",
@@ -160,7 +162,8 @@ const T = [
   ],
   "tip": "Wachstumsfaktor 1,02, drei Jahre lang.",
   "sol": "<p class=\"calc\">2 000 € · 1,02 = 2 040 €<br>2 040 € · 1,02 = 2 080,80 €<br>2 080,80 € · 1,02 ≈ <b>2 122,42 €</b><br>oder kurz: 2 000 € · 1,02³ ≈ 2 122,42 €</p>",
-  "alt": "Auch richtig: 2 122,4 €"
+  "alt": "Auch richtig: 2 122,4 €",
+  "points": 1
  },
  {
   "src": "Basisaufgabe 4",
@@ -176,7 +179,8 @@ const T = [
    }
   ],
   "tip": "Berechne zuerst den Faktor: 80 : 100.",
-  "sol": "<p class=\"calc\">80 : 100 = 0,8<br>64 : 80 = 0,8<br>0,8 = 80 %, also Abnahme um <b>20 %</b></p>"
+  "sol": "<p class=\"calc\">80 : 100 = 0,8<br>64 : 80 = 0,8<br>0,8 = 80 %, also Abnahme um <b>20 %</b></p>",
+  "points": 1
  },
  {
   "src": "Basisaufgabe 5",
@@ -192,7 +196,8 @@ const T = [
    }
   ],
   "tip": "Wie oft wird in 6 Stunden halbiert?",
-  "sol": "<p class=\"calc\">6 h : 2 h = 3, also dreimal halbieren<br>64 g → 32 g → 16 g → <b>8 g</b></p>"
+  "sol": "<p class=\"calc\">6 h : 2 h = 3, also dreimal halbieren<br>64 g → 32 g → 16 g → <b>8 g</b></p>",
+  "points": 1
  },
  {
   "src": "Prüfung 2015/16, Aufgabe 4a",
@@ -219,7 +224,8 @@ const T = [
   ],
   "tip": "Masse nach 1 h: 5,00 · 0,89. Für die Zeit: Rechne von 3,96 mg eine Stunde weiter und schau, wann 3,14 mg herauskommt.",
   "sol": "<p class=\"calc\">5,00 mg · 0,89 = <b>4,45 mg</b><br>3,96 mg · 0,89 ≈ 3,52 mg (nach 3 h)<br>3,52 mg · 0,89 ≈ 3,14 mg, also nach <b>4 h</b></p>",
-  "alt": "Auch richtig: 4,5 mg oder 4,4 mg (wegen „ca. 11 %“)"
+  "alt": "Auch richtig: 4,5 mg oder 4,4 mg (wegen „ca. 11 %“)",
+  "points": 2
  },
  {
   "src": "Prüfung 2015/16, Aufgabe 4b",
@@ -236,7 +242,8 @@ const T = [
    }
   ],
   "tip": "Am Anfang nimmt die Masse stärker ab als später.",
-  "sol": "<p>So sollte dein Graph ungefähr aussehen (x-Achse: Zeit in h, y-Achse: Masse in mg):</p><svg viewBox=\"0 0 300 200\" width=\"100%\" style=\"max-width:360px\" role=\"img\" aria-label=\"Masse in mg in Abhängigkeit von Zeit in h\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"45.0\" y1=\"20\" x2=\"45.0\" y2=\"170\" stroke=\"#ddd\"/><text x=\"45.0\" y=\"184\" font-size=\"10\" text-anchor=\"middle\">0</text><line x1=\"75.0\" y1=\"20\" x2=\"75.0\" y2=\"170\" stroke=\"#ddd\"/><text x=\"75.0\" y=\"184\" font-size=\"10\" text-anchor=\"middle\">1</text><line x1=\"105.0\" y1=\"20\" x2=\"105.0\" y2=\"170\" stroke=\"#ddd\"/><text x=\"105.0\" y=\"184\" font-size=\"10\" text-anchor=\"middle\">2</text><line x1=\"135.0\" y1=\"20\" x2=\"135.0\" y2=\"170\" stroke=\"#ddd\"/><text x=\"135.0\" y=\"184\" font-size=\"10\" text-anchor=\"middle\">3</text><line x1=\"165.0\" y1=\"20\" x2=\"165.0\" y2=\"170\" stroke=\"#ddd\"/><text x=\"165.0\" y=\"184\" font-size=\"10\" text-anchor=\"middle\">4</text><line x1=\"195.0\" y1=\"20\" x2=\"195.0\" y2=\"170\" stroke=\"#ddd\"/><text x=\"195.0\" y=\"184\" font-size=\"10\" text-anchor=\"middle\">5</text><line x1=\"225.0\" y1=\"20\" x2=\"225.0\" y2=\"170\" stroke=\"#ddd\"/><text x=\"225.0\" y=\"184\" font-size=\"10\" text-anchor=\"middle\">6</text><line x1=\"255.0\" y1=\"20\" x2=\"255.0\" y2=\"170\" stroke=\"#ddd\"/><text x=\"255.0\" y=\"184\" font-size=\"10\" text-anchor=\"middle\">7</text><line x1=\"285.0\" y1=\"20\" x2=\"285.0\" y2=\"170\" stroke=\"#ddd\"/><text x=\"285.0\" y=\"184\" font-size=\"10\" text-anchor=\"middle\">8</text><line x1=\"45\" y1=\"140.0\" x2=\"285\" y2=\"140.0\" stroke=\"#ddd\"/><text x=\"41\" y=\"143.0\" font-size=\"10\" text-anchor=\"end\">1</text><line x1=\"45\" y1=\"110.0\" x2=\"285\" y2=\"110.0\" stroke=\"#ddd\"/><text x=\"41\" y=\"113.0\" font-size=\"10\" text-anchor=\"end\">2</text><line x1=\"45\" y1=\"80.0\" x2=\"285\" y2=\"80.0\" stroke=\"#ddd\"/><text x=\"41\" y=\"83.0\" font-size=\"10\" text-anchor=\"end\">3</text><line x1=\"45\" y1=\"50.0\" x2=\"285\" y2=\"50.0\" stroke=\"#ddd\"/><text x=\"41\" y=\"53.0\" font-size=\"10\" text-anchor=\"end\">4</text><line x1=\"45\" y1=\"20.0\" x2=\"285\" y2=\"20.0\" stroke=\"#ddd\"/><text x=\"41\" y=\"23.0\" font-size=\"10\" text-anchor=\"end\">5</text><line x1=\"45\" y1=\"170\" x2=\"290\" y2=\"170\" stroke=\"#000\"/><line x1=\"45\" y1=\"170\" x2=\"45\" y2=\"12\" stroke=\"#000\"/><text x=\"285\" y=\"196\" font-size=\"10\" text-anchor=\"end\">Zeit in h</text><text x=\"49\" y=\"14\" font-size=\"10\">Masse in mg</text><polyline points=\"45.0,20.0 52.5,24.3 60.0,28.5 67.5,32.6 75.0,36.5 82.5,40.3 90.0,44.1 97.5,47.7 105.0,51.2 112.5,54.6 120.0,57.9 127.5,61.1 135.0,64.3 142.5,67.3 150.0,70.2 157.5,73.1 165.0,75.9 172.5,78.6 180.0,81.2 187.5,83.8 195.0,86.2 202.5,88.6 210.0,91.0 217.5,93.2 225.0,95.5 232.5,97.6 240.0,99.7 247.5,101.7 255.0,103.7 262.5,105.6 270.0,107.4 277.5,109.2 285.0,111.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"45.0\" cy=\"20.0\" r=\"2.5\" fill=\"#c0392b\"/><circle cx=\"75.0\" cy=\"36.5\" r=\"2.5\" fill=\"#c0392b\"/><circle cx=\"105.0\" cy=\"51.2\" r=\"2.5\" fill=\"#c0392b\"/><circle cx=\"135.0\" cy=\"64.3\" r=\"2.5\" fill=\"#c0392b\"/><circle cx=\"165.0\" cy=\"75.9\" r=\"2.5\" fill=\"#c0392b\"/><circle cx=\"195.0\" cy=\"86.2\" r=\"2.5\" fill=\"#c0392b\"/><circle cx=\"225.0\" cy=\"95.5\" r=\"2.5\" fill=\"#c0392b\"/><circle cx=\"255.0\" cy=\"103.7\" r=\"2.5\" fill=\"#c0392b\"/><circle cx=\"285.0\" cy=\"111.0\" r=\"2.5\" fill=\"#c0392b\"/></svg><p>Es ist <b>eine fallende Kurve, die immer flacher wird</b>. Sie erreicht die x-Achse nie.</p>"
+  "sol": "<p>So sollte dein Graph ungefähr aussehen (x-Achse: Zeit in h, y-Achse: Masse in mg):</p><svg viewBox=\"0 0 300 200\" width=\"100%\" style=\"max-width:360px\" role=\"img\" aria-label=\"Masse in mg in Abhängigkeit von Zeit in h\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"45.0\" y1=\"20\" x2=\"45.0\" y2=\"170\" stroke=\"#ddd\"/><text x=\"45.0\" y=\"184\" font-size=\"10\" text-anchor=\"middle\">0</text><line x1=\"75.0\" y1=\"20\" x2=\"75.0\" y2=\"170\" stroke=\"#ddd\"/><text x=\"75.0\" y=\"184\" font-size=\"10\" text-anchor=\"middle\">1</text><line x1=\"105.0\" y1=\"20\" x2=\"105.0\" y2=\"170\" stroke=\"#ddd\"/><text x=\"105.0\" y=\"184\" font-size=\"10\" text-anchor=\"middle\">2</text><line x1=\"135.0\" y1=\"20\" x2=\"135.0\" y2=\"170\" stroke=\"#ddd\"/><text x=\"135.0\" y=\"184\" font-size=\"10\" text-anchor=\"middle\">3</text><line x1=\"165.0\" y1=\"20\" x2=\"165.0\" y2=\"170\" stroke=\"#ddd\"/><text x=\"165.0\" y=\"184\" font-size=\"10\" text-anchor=\"middle\">4</text><line x1=\"195.0\" y1=\"20\" x2=\"195.0\" y2=\"170\" stroke=\"#ddd\"/><text x=\"195.0\" y=\"184\" font-size=\"10\" text-anchor=\"middle\">5</text><line x1=\"225.0\" y1=\"20\" x2=\"225.0\" y2=\"170\" stroke=\"#ddd\"/><text x=\"225.0\" y=\"184\" font-size=\"10\" text-anchor=\"middle\">6</text><line x1=\"255.0\" y1=\"20\" x2=\"255.0\" y2=\"170\" stroke=\"#ddd\"/><text x=\"255.0\" y=\"184\" font-size=\"10\" text-anchor=\"middle\">7</text><line x1=\"285.0\" y1=\"20\" x2=\"285.0\" y2=\"170\" stroke=\"#ddd\"/><text x=\"285.0\" y=\"184\" font-size=\"10\" text-anchor=\"middle\">8</text><line x1=\"45\" y1=\"140.0\" x2=\"285\" y2=\"140.0\" stroke=\"#ddd\"/><text x=\"41\" y=\"143.0\" font-size=\"10\" text-anchor=\"end\">1</text><line x1=\"45\" y1=\"110.0\" x2=\"285\" y2=\"110.0\" stroke=\"#ddd\"/><text x=\"41\" y=\"113.0\" font-size=\"10\" text-anchor=\"end\">2</text><line x1=\"45\" y1=\"80.0\" x2=\"285\" y2=\"80.0\" stroke=\"#ddd\"/><text x=\"41\" y=\"83.0\" font-size=\"10\" text-anchor=\"end\">3</text><line x1=\"45\" y1=\"50.0\" x2=\"285\" y2=\"50.0\" stroke=\"#ddd\"/><text x=\"41\" y=\"53.0\" font-size=\"10\" text-anchor=\"end\">4</text><line x1=\"45\" y1=\"20.0\" x2=\"285\" y2=\"20.0\" stroke=\"#ddd\"/><text x=\"41\" y=\"23.0\" font-size=\"10\" text-anchor=\"end\">5</text><line x1=\"45\" y1=\"170\" x2=\"290\" y2=\"170\" stroke=\"#000\"/><line x1=\"45\" y1=\"170\" x2=\"45\" y2=\"12\" stroke=\"#000\"/><text x=\"285\" y=\"196\" font-size=\"10\" text-anchor=\"end\">Zeit in h</text><text x=\"49\" y=\"14\" font-size=\"10\">Masse in mg</text><polyline points=\"45.0,20.0 52.5,24.3 60.0,28.5 67.5,32.6 75.0,36.5 82.5,40.3 90.0,44.1 97.5,47.7 105.0,51.2 112.5,54.6 120.0,57.9 127.5,61.1 135.0,64.3 142.5,67.3 150.0,70.2 157.5,73.1 165.0,75.9 172.5,78.6 180.0,81.2 187.5,83.8 195.0,86.2 202.5,88.6 210.0,91.0 217.5,93.2 225.0,95.5 232.5,97.6 240.0,99.7 247.5,101.7 255.0,103.7 262.5,105.6 270.0,107.4 277.5,109.2 285.0,111.0\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"2\"/><circle cx=\"45.0\" cy=\"20.0\" r=\"2.5\" fill=\"#c0392b\"/><circle cx=\"75.0\" cy=\"36.5\" r=\"2.5\" fill=\"#c0392b\"/><circle cx=\"105.0\" cy=\"51.2\" r=\"2.5\" fill=\"#c0392b\"/><circle cx=\"135.0\" cy=\"64.3\" r=\"2.5\" fill=\"#c0392b\"/><circle cx=\"165.0\" cy=\"75.9\" r=\"2.5\" fill=\"#c0392b\"/><circle cx=\"195.0\" cy=\"86.2\" r=\"2.5\" fill=\"#c0392b\"/><circle cx=\"225.0\" cy=\"95.5\" r=\"2.5\" fill=\"#c0392b\"/><circle cx=\"255.0\" cy=\"103.7\" r=\"2.5\" fill=\"#c0392b\"/><circle cx=\"285.0\" cy=\"111.0\" r=\"2.5\" fill=\"#c0392b\"/></svg><p>Es ist <b>eine fallende Kurve, die immer flacher wird</b>. Sie erreicht die x-Achse nie.</p>",
+  "points": 4
  },
  {
   "src": "Prüfung 2015/16, Aufgabe 4c",
@@ -253,7 +260,8 @@ const T = [
    }
   ],
   "tip": "Die Hälfte von 5,00 mg ist 2,5 mg. Such in der Tabelle.",
-  "sol": "<p class=\"calc\">5,00 mg : 2 = 2,5 mg<br>In der Tabelle: nach 6 h sind 2,48 mg ≈ 2,5 mg da.</p><p>Nach etwa <b>6 Stunden</b> ist nur noch die Hälfte vorhanden.</p>"
+  "sol": "<p class=\"calc\">5,00 mg : 2 = 2,5 mg<br>In der Tabelle: nach 6 h sind 2,48 mg ≈ 2,5 mg da.</p><p>Nach etwa <b>6 Stunden</b> ist nur noch die Hälfte vorhanden.</p>",
+  "points": 1
  },
  {
   "src": "Prüfung 2015/16, Aufgabe 4d",
@@ -269,7 +277,8 @@ const T = [
    }
   ],
   "tip": "Nimmt jede Stunde dieselbe Menge ab oder derselbe Prozentsatz?",
-  "sol": "<p><b>Aussage II ist richtig.</b> Begründung: Die Masse nimmt jede Stunde um denselben Prozentsatz (11 %) ab, sie wird also immer mit 0,89 multipliziert. Die Abnahme in mg wird dabei immer kleiner (0,55 mg, 0,49 mg, …). Bei einer linearen Abnahme würde jede Stunde dieselbe Menge abgezogen.</p>"
+  "sol": "<p><b>Aussage II ist richtig.</b> Begründung: Die Masse nimmt jede Stunde um denselben Prozentsatz (11 %) ab, sie wird also immer mit 0,89 multipliziert. Die Abnahme in mg wird dabei immer kleiner (0,55 mg, 0,49 mg, …). Bei einer linearen Abnahme würde jede Stunde dieselbe Menge abgezogen.</p>",
+  "points": 2
  },
  {
   "src": "Prüfung 2015/16, Aufgabe 4e",
@@ -289,7 +298,8 @@ const T = [
   ],
   "tip": "Ein Tag hat 24 Stunden. Multipliziere 24-mal mit 0,89, also mit 0,89 hoch 24.",
   "sol": "<p class=\"calc\">5 mg · 0,89²⁴<br>≈ 5 mg · 0,0611<br>≈ <b>0,31 mg</b></p>",
-  "alt": "Auch richtig: 0,3 mg"
+  "alt": "Auch richtig: 0,3 mg",
+  "points": 1
  }
 ];
 
